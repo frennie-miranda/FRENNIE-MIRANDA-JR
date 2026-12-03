@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAS Academic Hub | Grade 12 General Academic Strand</title>
+    <style>
+        :root {
+            --primary: #6d28d9;      /* Deep violet - creativity */
+            --secondary: #0ea5e9;    /* Sky blue - versatility */
+            --accent: #f59e0b;       /* Amber - energy */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #6d28d9 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 6rem 5% 4rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About GAS */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            background: #f1f5f9;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            box-shadow: 0 10px 30px rgba(109, 40, 217, 0.15);
+        }
+
+        .subject-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            margin-right: 0.3rem;
+        }
+
+        /* GPA Calculator */
+        .calculator {
+            background: white;
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .calc-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .calc-input-group select,
+        .calc-input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input-group select:focus,
+        .calc-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .grade-sliders {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .slider-group {
+            display: grid;
+            grid-template-columns: 1fr 60px;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .slider-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .slider-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .grade-display {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .calc-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gpa-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: scale(1.05);
+            color: var(--primary);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .author-credit {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .author-name {
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+        }
+
+        .author-section {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">GAS Hub</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About GAS</a></li>
+            <li><a href="#subjects">Subjects</a></li>
+            <li><a href="#calculator">GPA Calculator</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Grade 12 GAS Academic Hub</h1>
+            <p>Your comprehensive guide to the General Academic Strand. Explore subjects, track your grades, and prepare for your future academic journey.</p>
+            <div class="cta-buttons">
+                <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+                <a href="#calculator" class="btn btn-secondary">Calculate GPA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About GAS -->
+    <section id="about">
+        <h2 class="section-title">Why Choose GAS?</h2>
+        <p class="section-subtitle">The General Academic Strand offers flexibility and diverse learning opportunities for students who want to keep their options open.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Versatile Pathways</h3>
+                <p>GAS prepares you for any college course. Whether you choose Business, Education, Social Sciences, or Arts, GAS provides the foundational knowledge you need.</p>
+            </div>
+            <div class="about-card">
+                <h3>📚 Holistic Learning</h3>
+                <p>Combine subjects from different tracks. Take STEM subjects like Pre-Calculus alongside Humanities like Philippine Politics, giving you a well-rounded education.</p>
+            </div>
+            <div class="about-card">
+                <h3>🚀 College Ready</h3>
+                <p>Develop critical thinking, research skills, and academic writing—essential competencies for success in any higher education program.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="subjects" id="subjects">
+        <h2 class="section-title">Core Subjects</h2>
+        <p class="section-subtitle">Master these key subjects that define the GAS curriculum</p>
+        
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">📖</div>
+                <h3>Oral Communication</h3>
+                <p>Develop effective speaking and listening skills for academic and professional contexts.</p>
+                <span class="tag">Communication</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">✍️</div>
+                <h3>Reading and Writing</h3>
+                <p>Analyze various texts and compose academic essays, research papers, and creative outputs.</p>
+                <span class="tag">Literacy</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🔬</div>
+                <h3>Pre-Calculus</h3>
+                <p>Advanced mathematical concepts including functions, trigonometry, and analytical geometry.</p>
+                <span class="tag">STEM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">⚖️</div>
+                <h3>Philippine Politics & Governance</h3>
+                <p>Understand the Philippine political system, constitution, and civic participation.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🌍</div>
+                <h3>Contemporary Issues</h3>
+                <p>Analyze current local and global issues affecting society, environment, and technology.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Applied</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💼</div>
+                <h3>Organization & Management</h3>
+                <p>Learn business principles, organizational behavior, and management theories.</p>
+                <span class="tag">ABM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🎨</div>
+                <h3>21st Century Literature</h3>
+                <p>Explore contemporary literary works from the Philippines and the world.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💻</div>
+                <h3>Empowerment Technologies</h3>
+                <p>ICT skills including productivity tools, multimedia, and basic programming concepts.</p>
+                <span class="tag">ICT</span>
+                <span class="tag">Applied</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GPA Calculator -->
+    <section class="calculator" id="calculator">
+        <h2 class="section-title">GAS GPA Calculator</h2>
+        <p class="section-subtitle">Track your academic performance across all subjects</p>
+        
+        <div class="calc-container">
+            <div class="grade-sliders">
+                <div class="slider-group">
+                    <label>Oral Communication</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g1" oninput="updateGrade('g1', 'v1')">
+                    <div class="grade-display" id="v1">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Reading & Writing</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g2" oninput="updateGrade('g2', 'v2')">
+                    <div class="grade-display" id="v2">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Pre-Calculus</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g3" oninput="updateGrade('g3', 'v3')">
+                    <div class="grade-display" id="v3">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Phil. Politics</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g4" oninput="updateGrade('g4', 'v4')">
+                    <div class="grade-display" id="v4">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Contemporary Issues</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g5" oninput="updateGrade('g5', 'v5')">
+                    <div class="grade-display" id="v5">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Org & Management</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g6" oninput="updateGrade('g6', 'v6')">
+                    <div class="grade-display" id="v6">85</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; background: var(--gradient); color: white; border: none; cursor: pointer;" onclick="calculateGPA()">Calculate General Average</button>
+            
+            <div class="calc-result" id="result">
+                <div style="font-size: 0.9rem; opacity: 0.9;">Your General Average</div>
+                <div class="gpa-value" id="gpaValue">0.00</div>
+                <div id="gpaRemark" style="font-weight: 600;">-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources">
+        <h2 class="section-title">Study Resources</h2>
+        <p class="section-subtitle">Essential tools and references for GAS students</p>
+        
+        <div class="resources-grid">
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📚</div>
+                <h3>Review Materials</h3>
+                <p>Access comprehensive reviewers for all subjects</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📝</div>
+                <h3>Sample Essays</h3>
+                <p>Model academic papers and writing guides</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">🎥</div>
+                <h3>Video Lectures</h3>
+                <p>Supplementary learning from expert educators</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📅</div>
+                <h3>Study Planner</h3>
+                <p>Organize your academic schedule effectively</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="color: white; margin-bottom: 1rem; font-size: 1.8rem;">GAS Hub</div>
+            <p>Empowering Grade 12 GAS students to achieve academic excellence and prepare for higher education.</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#subjects">Subjects</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#resources">Resources</a>
+            </div>
+            
+            <div class="author-credit">
+                <div class="author-name">Created by Frennie Miranda</div>
+                <div class="author-section">12-Democritus</div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #64748b;">
+                &copy; 2025 GAS Academic Hub
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            links.style.position = 'absolute';
+            links.style.top = '60px';
+            links.style.left = '0';
+            links.style.right = '0';
+            links.style.background = 'white';
+            links.style.flexDirection = 'column';
+            links.style.padding = '1rem';
+            links.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        }
+
+        function updateGrade(sliderId, displayId) {
+            const slider = document.getElementById(sliderId);
+            const display = document.getElementById(displayId);
+            display.textContent = slider.value;
+            
+            // Color code based on performance
+            if (slider.value >= 90) {
+                display.style.background = '#10b981'; // Green
+            } else if (slider.value >= 80) {
+                display.style.background = '#f59e0b'; // Amber
+            } else {
+                display.style.background = '#ef4444'; // Red
+            }
+        }
+
+        function calculateGPA() {
+            const subjects = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+            let total = 0;
+            
+            subjects.forEach(id => {
+                total += parseInt(document.getElementById(id).value);
+            });
+            
+            const average = (total / subjects.length).toFixed(2);
+            document.getElementById('gpaValue').textContent = average;
+            
+            let remark = '';
+            if (average >= 90) remark = 'Outstanding! 🌟';
+            else if (average >= 85) remark = 'Very Good! 👏';
+            else if (average >= 80) remark = 'Good Job! 👍';
+            else if (average >= 75) remark = 'Passing ✓';
+            else remark = 'Needs Improvement';
+            
+            document.getElementById('gpaRemark').textContent = remark;
+            document.getElementById('result').classList.add('show');
+            
+            // Smooth scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize displays
+        window.onload = function() {
+            for (let i = 1; i <= 6; i++) {
+                updateGrade('g' + i, 'v' + i);
+            }
+        };
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAS Academic Hub | Grade 12 General Academic Strand</title>
+    <style>
+        :root {
+            --primary: #6d28d9;      /* Deep violet - creativity */
+            --secondary: #0ea5e9;    /* Sky blue - versatility */
+            --accent: #f59e0b;       /* Amber - energy */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #6d28d9 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 6rem 5% 4rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About GAS */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            background: #f1f5f9;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            box-shadow: 0 10px 30px rgba(109, 40, 217, 0.15);
+        }
+
+        .subject-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            margin-right: 0.3rem;
+        }
+
+        /* GPA Calculator */
+        .calculator {
+            background: white;
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .calc-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .calc-input-group select,
+        .calc-input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input-group select:focus,
+        .calc-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .grade-sliders {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .slider-group {
+            display: grid;
+            grid-template-columns: 1fr 60px;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .slider-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .slider-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .grade-display {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .calc-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gpa-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: scale(1.05);
+            color: var(--primary);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .author-credit {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .author-name {
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+        }
+
+        .author-section {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">GAS Hub</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About GAS</a></li>
+            <li><a href="#subjects">Subjects</a></li>
+            <li><a href="#calculator">GPA Calculator</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Grade 12 GAS Academic Hub</h1>
+            <p>Your comprehensive guide to the General Academic Strand. Explore subjects, track your grades, and prepare for your future academic journey.</p>
+            <div class="cta-buttons">
+                <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+                <a href="#calculator" class="btn btn-secondary">Calculate GPA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About GAS -->
+    <section id="about">
+        <h2 class="section-title">Why Choose GAS?</h2>
+        <p class="section-subtitle">The General Academic Strand offers flexibility and diverse learning opportunities for students who want to keep their options open.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Versatile Pathways</h3>
+                <p>GAS prepares you for any college course. Whether you choose Business, Education, Social Sciences, or Arts, GAS provides the foundational knowledge you need.</p>
+            </div>
+            <div class="about-card">
+                <h3>📚 Holistic Learning</h3>
+                <p>Combine subjects from different tracks. Take STEM subjects like Pre-Calculus alongside Humanities like Philippine Politics, giving you a well-rounded education.</p>
+            </div>
+            <div class="about-card">
+                <h3>🚀 College Ready</h3>
+                <p>Develop critical thinking, research skills, and academic writing—essential competencies for success in any higher education program.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="subjects" id="subjects">
+        <h2 class="section-title">Core Subjects</h2>
+        <p class="section-subtitle">Master these key subjects that define the GAS curriculum</p>
+        
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">📖</div>
+                <h3>Oral Communication</h3>
+                <p>Develop effective speaking and listening skills for academic and professional contexts.</p>
+                <span class="tag">Communication</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">✍️</div>
+                <h3>Reading and Writing</h3>
+                <p>Analyze various texts and compose academic essays, research papers, and creative outputs.</p>
+                <span class="tag">Literacy</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🔬</div>
+                <h3>Pre-Calculus</h3>
+                <p>Advanced mathematical concepts including functions, trigonometry, and analytical geometry.</p>
+                <span class="tag">STEM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">⚖️</div>
+                <h3>Philippine Politics & Governance</h3>
+                <p>Understand the Philippine political system, constitution, and civic participation.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🌍</div>
+                <h3>Contemporary Issues</h3>
+                <p>Analyze current local and global issues affecting society, environment, and technology.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Applied</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💼</div>
+                <h3>Organization & Management</h3>
+                <p>Learn business principles, organizational behavior, and management theories.</p>
+                <span class="tag">ABM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🎨</div>
+                <h3>21st Century Literature</h3>
+                <p>Explore contemporary literary works from the Philippines and the world.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💻</div>
+                <h3>Empowerment Technologies</h3>
+                <p>ICT skills including productivity tools, multimedia, and basic programming concepts.</p>
+                <span class="tag">ICT</span>
+                <span class="tag">Applied</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GPA Calculator -->
+    <section class="calculator" id="calculator">
+        <h2 class="section-title">GAS GPA Calculator</h2>
+        <p class="section-subtitle">Track your academic performance across all subjects</p>
+        
+        <div class="calc-container">
+            <div class="grade-sliders">
+                <div class="slider-group">
+                    <label>Oral Communication</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g1" oninput="updateGrade('g1', 'v1')">
+                    <div class="grade-display" id="v1">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Reading & Writing</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g2" oninput="updateGrade('g2', 'v2')">
+                    <div class="grade-display" id="v2">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Pre-Calculus</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g3" oninput="updateGrade('g3', 'v3')">
+                    <div class="grade-display" id="v3">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Phil. Politics</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g4" oninput="updateGrade('g4', 'v4')">
+                    <div class="grade-display" id="v4">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Contemporary Issues</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g5" oninput="updateGrade('g5', 'v5')">
+                    <div class="grade-display" id="v5">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Org & Management</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g6" oninput="updateGrade('g6', 'v6')">
+                    <div class="grade-display" id="v6">85</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; background: var(--gradient); color: white; border: none; cursor: pointer;" onclick="calculateGPA()">Calculate General Average</button>
+            
+            <div class="calc-result" id="result">
+                <div style="font-size: 0.9rem; opacity: 0.9;">Your General Average</div>
+                <div class="gpa-value" id="gpaValue">0.00</div>
+                <div id="gpaRemark" style="font-weight: 600;">-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources">
+        <h2 class="section-title">Study Resources</h2>
+        <p class="section-subtitle">Essential tools and references for GAS students</p>
+        
+        <div class="resources-grid">
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📚</div>
+                <h3>Review Materials</h3>
+                <p>Access comprehensive reviewers for all subjects</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📝</div>
+                <h3>Sample Essays</h3>
+                <p>Model academic papers and writing guides</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">🎥</div>
+                <h3>Video Lectures</h3>
+                <p>Supplementary learning from expert educators</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📅</div>
+                <h3>Study Planner</h3>
+                <p>Organize your academic schedule effectively</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="color: white; margin-bottom: 1rem; font-size: 1.8rem;">GAS Hub</div>
+            <p>Empowering Grade 12 GAS students to achieve academic excellence and prepare for higher education.</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#subjects">Subjects</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#resources">Resources</a>
+            </div>
+            
+            <div class="author-credit">
+                <div class="author-name">Created by Frennie Miranda</div>
+                <div class="author-section">12-Democritus</div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #64748b;">
+                &copy; 2025 GAS Academic Hub
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            links.style.position = 'absolute';
+            links.style.top = '60px';
+            links.style.left = '0';
+            links.style.right = '0';
+            links.style.background = 'white';
+            links.style.flexDirection = 'column';
+            links.style.padding = '1rem';
+            links.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        }
+
+        function updateGrade(sliderId, displayId) {
+            const slider = document.getElementById(sliderId);
+            const display = document.getElementById(displayId);
+            display.textContent = slider.value;
+            
+            // Color code based on performance
+            if (slider.value >= 90) {
+                display.style.background = '#10b981'; // Green
+            } else if (slider.value >= 80) {
+                display.style.background = '#f59e0b'; // Amber
+            } else {
+                display.style.background = '#ef4444'; // Red
+            }
+        }
+
+        function calculateGPA() {
+            const subjects = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+            let total = 0;
+            
+            subjects.forEach(id => {
+                total += parseInt(document.getElementById(id).value);
+            });
+            
+            const average = (total / subjects.length).toFixed(2);
+            document.getElementById('gpaValue').textContent = average;
+            
+            let remark = '';
+            if (average >= 90) remark = 'Outstanding! 🌟';
+            else if (average >= 85) remark = 'Very Good! 👏';
+            else if (average >= 80) remark = 'Good Job! 👍';
+            else if (average >= 75) remark = 'Passing ✓';
+            else remark = 'Needs Improvement';
+            
+            document.getElementById('gpaRemark').textContent = remark;
+            document.getElementById('result').classList.add('show');
+            
+            // Smooth scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize displays
+        window.onload = function() {
+            for (let i = 1; i <= 6; i++) {
+                updateGrade('g' + i, 'v' + i);
+            }
+        };<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAS Academic Hub | Grade 12 General Academic Strand</title>
+    <style>
+        :root {
+            --primary: #6d28d9;      /* Deep violet - creativity */
+            --secondary: #0ea5e9;    /* Sky blue - versatility */
+            --accent: #f59e0b;       /* Amber - energy */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #6d28d9 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 6rem 5% 4rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About GAS */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            background: #f1f5f9;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            box-shadow: 0 10px 30px rgba(109, 40, 217, 0.15);
+        }
+
+        .subject-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            margin-right: 0.3rem;
+        }
+
+        /* GPA Calculator */
+        .calculator {
+            background: white;
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .calc-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .calc-input-group select,
+        .calc-input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input-group select:focus,
+        .calc-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .grade-sliders {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .slider-group {
+            display: grid;
+            grid-template-columns: 1fr 60px;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .slider-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .slider-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .grade-display {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .calc-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gpa-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: scale(1.05);
+            color: var(--primary);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .author-credit {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .author-name {
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+        }
+
+        .author-section {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">GAS Hub</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About GAS</a></li>
+            <li><a href="#subjects">Subjects</a></li>
+            <li><a href="#calculator">GPA Calculator</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Grade 12 GAS Academic Hub</h1>
+            <p>Your comprehensive guide to the General Academic Strand. Explore subjects, track your grades, and prepare for your future academic journey.</p>
+            <div class="cta-buttons">
+                <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+                <a href="#calculator" class="btn btn-secondary">Calculate GPA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About GAS -->
+    <section id="about">
+        <h2 class="section-title">Why Choose GAS?</h2>
+        <p class="section-subtitle">The General Academic Strand offers flexibility and diverse learning opportunities for students who want to keep their options open.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Versatile Pathways</h3>
+                <p>GAS prepares you for any college course. Whether you choose Business, Education, Social Sciences, or Arts, GAS provides the foundational knowledge you need.</p>
+            </div>
+            <div class="about-card">
+                <h3>📚 Holistic Learning</h3>
+                <p>Combine subjects from different tracks. Take STEM subjects like Pre-Calculus alongside Humanities like Philippine Politics, giving you a well-rounded education.</p>
+            </div>
+            <div class="about-card">
+                <h3>🚀 College Ready</h3>
+                <p>Develop critical thinking, research skills, and academic writing—essential competencies for success in any higher education program.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="subjects" id="subjects">
+        <h2 class="section-title">Core Subjects</h2>
+        <p class="section-subtitle">Master these key subjects that define the GAS curriculum</p>
+        
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">📖</div>
+                <h3>Oral Communication</h3>
+                <p>Develop effective speaking and listening skills for academic and professional contexts.</p>
+                <span class="tag">Communication</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">✍️</div>
+                <h3>Reading and Writing</h3>
+                <p>Analyze various texts and compose academic essays, research papers, and creative outputs.</p>
+                <span class="tag">Literacy</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🔬</div>
+                <h3>Pre-Calculus</h3>
+                <p>Advanced mathematical concepts including functions, trigonometry, and analytical geometry.</p>
+                <span class="tag">STEM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">⚖️</div>
+                <h3>Philippine Politics & Governance</h3>
+                <p>Understand the Philippine political system, constitution, and civic participation.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🌍</div>
+                <h3>Contemporary Issues</h3>
+                <p>Analyze current local and global issues affecting society, environment, and technology.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Applied</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💼</div>
+                <h3>Organization & Management</h3>
+                <p>Learn business principles, organizational behavior, and management theories.</p>
+                <span class="tag">ABM</span>
+                <span class="tag">Elective</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🎨</div>
+                <h3>21st Century Literature</h3>
+                <p>Explore contemporary literary works from the Philippines and the world.</p>
+                <span class="tag">HUMSS</span>
+                <span class="tag">Core</span>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💻</div>
+                <h3>Empowerment Technologies</h3>
+                <p>ICT skills including productivity tools, multimedia, and basic programming concepts.</p>
+                <span class="tag">ICT</span>
+                <span class="tag">Applied</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GPA Calculator -->
+    <section class="calculator" id="calculator">
+        <h2 class="section-title">GAS GPA Calculator</h2>
+        <p class="section-subtitle">Track your academic performance across all subjects</p>
+        
+        <div class="calc-container">
+            <div class="grade-sliders">
+                <div class="slider-group">
+                    <label>Oral Communication</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g1" oninput="updateGrade('g1', 'v1')">
+                    <div class="grade-display" id="v1">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Reading & Writing</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g2" oninput="updateGrade('g2', 'v2')">
+                    <div class="grade-display" id="v2">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Pre-Calculus</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g3" oninput="updateGrade('g3', 'v3')">
+                    <div class="grade-display" id="v3">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Phil. Politics</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g4" oninput="updateGrade('g4', 'v4')">
+                    <div class="grade-display" id="v4">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Contemporary Issues</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g5" oninput="updateGrade('g5', 'v5')">
+                    <div class="grade-display" id="v5">85</div>
+                </div>
+                
+                <div class="slider-group">
+                    <label>Org & Management</label>
+                    <input type="range" min="75" max="100" value="85" class="grade-slider" id="g6" oninput="updateGrade('g6', 'v6')">
+                    <div class="grade-display" id="v6">85</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; background: var(--gradient); color: white; border: none; cursor: pointer;" onclick="calculateGPA()">Calculate General Average</button>
+            
+            <div class="calc-result" id="result">
+                <div style="font-size: 0.9rem; opacity: 0.9;">Your General Average</div>
+                <div class="gpa-value" id="gpaValue">0.00</div>
+                <div id="gpaRemark" style="font-weight: 600;">-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources">
+        <h2 class="section-title">Study Resources</h2>
+        <p class="section-subtitle">Essential tools and references for GAS students</p>
+        
+        <div class="resources-grid">
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📚</div>
+                <h3>Review Materials</h3>
+                <p>Access comprehensive reviewers for all subjects</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📝</div>
+                <h3>Sample Essays</h3>
+                <p>Model academic papers and writing guides</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">🎥</div>
+                <h3>Video Lectures</h3>
+                <p>Supplementary learning from expert educators</p>
+            </a>
+            
+            <a href="#" class="resource-card" onclick="alert('Resource link would open here')">
+                <div class="resource-icon">📅</div>
+                <h3>Study Planner</h3>
+                <p>Organize your academic schedule effectively</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="color: white; margin-bottom: 1rem; font-size: 1.8rem;">GAS Hub</div>
+            <p>Empowering Grade 12 GAS students to achieve academic excellence and prepare for higher education.</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#subjects">Subjects</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#resources">Resources</a>
+            </div>
+            
+            <div class="author-credit">
+                <div class="author-name">Created by Frennie Miranda</div>
+                <div class="author-section">12-Democritus</div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #64748b;">
+                &copy; 2025 GAS Academic Hub
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            links.style.position = 'absolute';
+            links.style.top = '60px';
+            links.style.left = '0';
+            links.style.right = '0';
+            links.style.background = 'white';
+            links.style.flexDirection = 'column';
+            links.style.padding = '1rem';
+            links.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        }
+
+        function updateGrade(sliderId, displayId) {
+            const slider = document.getElementById(sliderId);
+            const display = document.getElementById(displayId);
+            display.textContent = slider.value;
+            
+            // Color code based on performance
+            if (slider.value >= 90) {
+                display.style.background = '#10b981'; // Green
+            } else if (slider.value >= 80) {
+                display.style.background = '#f59e0b'; // Amber
+            } else {
+                display.style.background = '#ef4444'; // Red
+            }
+        }
+
+        function calculateGPA() {
+            const subjects = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+            let total = 0;
+            
+            subjects.forEach(id => {
+                total += parseInt(document.getElementById(id).value);
+            });
+            
+            const average = (total / subjects.length).toFixed(2);
+            document.getElementById('gpaValue').textContent = average;
+            
+            let remark = '';
+            if (average >= 90) remark = 'Outstanding! 🌟';
+            else if (average >= 85) remark = 'Very Good! 👏';
+            else if (average >= 80) remark = 'Good Job! 👍';
+            else if (average >= 75) remark = 'Passing ✓';
+            else remark = 'Needs Improvement';
+            
+            document.getElementById('gpaRemark').textContent = remark;
+            document.getElementById('result').classList.add('show');
+            
+            // Smooth scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize displays
+        window.onload = function() {
+            for (let i = 1; i <= 6; i++) {
+                updateGrade('g' + i, 'v' + i);
+            }
+        };
+    </script>
+</body>
+</html>
+
+    </script>
+</body>
+</html>
